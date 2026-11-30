@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UIF Membership Model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --purple:#23246b; --purple-2:#2f3184; --lav:#e9e8f8; --lav-soft:#efeefa;
+  --peach:#ecb94a; --peach-soft:#fbf0d4; --brown:#23246b; --ink:#1d1e3a; --muted:#5d5f7a;
+  --card:#ffffff; --line:#e4e3ee; --violet:#2f3184; --mint:#e6f2ec; --cream:#fbeee3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",Arial,sans-serif;font-size:15px;line-height:1.5}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;color:var(--purple);margin:0;font-weight:500}
+header{padding:40px 0 18px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-120px;top:-140px;width:340px;height:340px;border-radius:50%;background:var(--lav-soft);z-index:0}
+header .wrap{position:relative;z-index:1}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--purple)}
+.kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--peach)}
+header h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin-top:10px;max-width:900px}
+.script{font-family:"Caveat",cursive;font-weight:700;font-size:1.12em;line-height:.9}
+header h1 u{text-decoration:none;background:linear-gradient(transparent 82%,var(--peach) 82%,var(--peach) 92%,transparent 92%)}
+header p{color:var(--muted);max-width:720px;margin:12px 0 0}
+.formula{box-shadow:0 10px 26px rgba(35,36,107,.18);display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;background:var(--purple);color:#fff;border-radius:16px;padding:12px 18px;font-weight:700}
+.formula .tok{background:rgba(255,255,255,.14);border-radius:10px;padding:3px 10px}
+.formula .eq{color:var(--peach)}
+section{margin:30px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-head h2{font-size:34px}
+.sec-head span{color:var(--muted);font-size:14px}
+.sec-head h2 .script{font-size:1.15em;color:var(--purple)}
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-top:26px}
+.tier{position:relative;background:linear-gradient(160deg,var(--mint),#fff 70%);padding:44px 22px 22px;text-align:center;border-radius:26px;border:1px solid var(--line)}
+.tier.s{}
+.tier.p{background:linear-gradient(160deg,var(--lav),#fff 70%)}
+.tier.u{background:linear-gradient(160deg,var(--cream),#fff 70%)}
+.num{position:absolute;top:-26px;left:50%;transform:translateX(-50%);width:52px;height:52px;border-radius:50%;background:var(--peach);display:grid;place-items:center;font-family:"Caveat",cursive;font-weight:700;font-size:30px;color:var(--purple);box-shadow:0 6px 16px rgba(236,185,74,.4)}
+.tier h3{font-size:32px}
+.price{font-family:"Fraunces",Georgia,serif;font-size:40px;color:var(--purple);margin-top:6px;line-height:1}.price small{font-family:"Plus Jakarta Sans";font-size:14px;color:var(--muted)}
+.free{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--purple);font-weight:700;font-size:14px;margin:10px 0 14px}
+.tier ul{text-align:left;margin:0;padding-left:20px;color:var(--purple)}
+.tier li{margin:5px 0}
+.math{margin-top:14px;font-size:13px;color:var(--muted);background:rgba(255,255,255,.6);border-radius:10px;padding:8px 10px;text-align:left}
+.tier.p .math{background:rgba(255,255,255,.45)}
+.tier .math{background:rgba(255,255,255,.75)!important;border:1px solid var(--line)}
+/* panels */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{background:var(--card);border-radius:24px;box-shadow:0 10px 30px rgba(35,36,107,.05);padding:22px;border:1px solid var(--line)}
+.panel h3{font-size:24px;margin-bottom:10px}
+.inputs{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center}
+.inputs label{font-size:14px}
+.inputs label small{display:block;color:var(--muted);font-size:12px}
+.inputs input{width:96px;padding:7px 9px;border:1px solid var(--line);border-radius:999px;font:inherit;font-weight:700;color:var(--purple);background:var(--peach-soft);text-align:right}
+.inputs .calc{width:96px;text-align:right;font-weight:800;color:var(--purple);padding-right:10px}
+.tier-inputs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:6px}
+.tier-inputs div{background:var(--bg);border-radius:12px;padding:10px}
+.tier-inputs b{display:block;color:var(--purple);font-size:14px;margin-bottom:6px}
+.tier-inputs label{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);gap:6px;margin:4px 0}
+.tier-inputs input{width:52px;padding:5px 6px;border:1px solid var(--line);border-radius:999px;font:inherit;font-weight:700;color:var(--purple);background:var(--peach-soft);text-align:right}
+/* sliders */
+.slider{margin:14px 0}
+.slider .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.slider .top span{font-weight:700}
+.slider .top output{font-family:"Fraunces",Georgia,serif;font-size:28px;color:var(--purple);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--purple);height:24px}
+.mixbar{display:flex;height:34px;border-radius:12px;overflow:hidden;margin-top:6px;font-size:12.5px;font-weight:800}
+.mixbar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;transition:width .2s}
+.mx-s{background:var(--purple);color:#fff}.mx-p{background:#c9c8ef;color:var(--purple)}.mx-u{background:var(--peach);color:var(--ink)}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.warn{color:#a15c00;font-weight:700}
+/* projection */
+.tablewrap{overflow-x:auto;background:var(--card);border-radius:24px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--purple);color:#fff;font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:18px}
+thead th.custom{background:var(--peach);color:var(--ink)}
+td.custom{background:var(--peach-soft);font-weight:700}
+tr.group td{background:var(--bg);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--purple);text-align:left}
+tr.total td{font-weight:800;color:var(--purple);font-size:16px}
+/* bars */
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:end;height:260px;padding:10px 6px 0}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.bar .stack{display:flex;flex-direction:column;justify-content:flex-end;border-radius:10px 10px 0 0;overflow:hidden;transition:height .25s}
+.bar .vol{background:var(--peach)}.bar .cash{background:var(--purple)}
+.bar .val{font-weight:800;color:var(--purple);font-size:14px;margin-bottom:4px}
+.bar .lab{font-family:"Fraunces",Georgia,serif;font-size:18px;color:var(--purple);margin-top:6px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+footer{padding:30px 0 50px;color:var(--muted);font-size:13px}
+@media (max-width:860px){.tiers,.grid2{grid-template-columns:1fr}.tiers{gap:44px}.bars{height:220px;gap:10px}}
+@media (max-width:480px){.tier-inputs{grid-template-columns:1fr}.wrap{padding:0 16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">Membership pricing model</div>
+  <h1>Families pay <u>$1 for every $20</u> of <span class="script">joy.</span></h1>
+  <p>Three family tiers built from one rule. Change any input or drag the sliders, and every price and projection updates.</p>
+  <div class="formula"><span>Price</span><span class="eq">=</span><span class="tok">outings</span>×<span class="tok"><span id="f-tix">4</span> tickets</span>×<span class="tok"><span id="f-avg">$115</span></span>×<span class="tok"><span id="f-share">5%</span></span><span class="eq">→</span><span>rounded up to $<span id="f-round">50</span></span></div>
+</div></header>
+
+<main class="wrap">
+<section>
+  <div class="sec-head"><h2>The three <span class="script">tiers</span></h2><span>Every tier can also be earned with volunteer hours</span></div>
+  <div class="tiers" id="tiers"></div>
+</section>
+
+<section class="grid2">
+  <div class="panel">
+    <h3>Inputs</h3>
+    <div class="inputs">
+      <label for="lo">Lowest ticket value ($)<small>From Lola</small></label><input id="lo" type="number" value="30" min="0">
+      <label for="hi">Highest ticket value ($)<small>From Lola</small></label><input id="hi" type="number" value="200" min="0">
+      <label>Average ticket value<small>Midpoint of the range</small></label><div class="calc" id="avg">$115</div>
+      <label for="tix">Tickets per family outing<small>Assumption: 2 adults + 2 kids</small></label><input id="tix" type="number" value="4" min="1">
+      <label for="share">Share of ticket value families pay (%)<small>$1 for every $20 of tickets</small></label><input id="share" type="number" value="5" min="0" step="0.5">
+      <label for="round">Round prices up to the nearest ($)<small>Easier to remember</small></label><input id="round" type="number" value="50" min="1">
+      <label for="disc">Access price discount (%)<small>SNAP, WIC, Medicaid families; Standard and Premium</small></label><input id="disc" type="number" value="50" min="0" max="100">
+      <label for="acc">Paying Std/Prem families at access price (%)<small>Assumption</small></label><input id="acc" type="number" value="40" min="0" max="100">
+      <label for="hv">Value of a volunteer hour to UIF ($)<small>Independent Sector, Georgia 2025</small></label><input id="hv" type="number" value="35.22" min="0" step="0.01">
+    </div>
+    <div class="tier-inputs" id="tierInputs"></div>
+  </div>
+
+  <div class="panel">
+    <h3>Custom scenario</h3>
+    <div class="slider"><div class="top"><span>Active member families</span><output id="o-n">70</output></div><input type="range" id="s-n" min="0" max="200" value="70"></div>
+    <div class="slider"><div class="top"><span>Standard share of members</span><output id="o-s">50%</output></div><input type="range" id="s-s" min="0" max="100" value="50"></div>
+    <div class="slider"><div class="top"><span>Premium share of members</span><output id="o-p">35%</output></div><input type="range" id="s-p" min="0" max="100" value="35"></div>
+    <div class="mixbar" id="mixbar"></div>
+    <div class="note" id="mixnote">Ultra fills in the rest, so the mix always adds to 100%.</div>
+    <div class="slider"><div class="top"><span>Share of members paying dues</span><output id="o-d">75%</output></div><input type="range" id="s-d" min="0" max="100" value="75"></div>
+    <div class="note">The rest volunteer instead of paying.</div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Projection <span class="script">per year</span></h2><span>Low, Mid and High use a 50 / 35 / 15 mix with 75% paying dues</span></div>
+  <div class="tablewrap"><table id="proj"></table></div>
+</section>
+
+<section class="panel">
+  <h3>Value to UIF: cash dues and volunteer hours</h3>
+  <div class="bars" id="bars"></div>
+  <div class="legend"><span><i style="background:var(--purple)"></i>Cash dues</span><span><i style="background:var(--peach)"></i>Value of volunteer hours</span></div>
+</section>
+</main>
+
+<footer class="wrap">Prepared for the Urban Indigo Foundation membership recommendation. Ticket values are from Lola; family size, tier mix and the share paying dues are assumptions to confirm with her.</footer>
+
+<script>
+const TIERS=[
+  {k:'s',name:'Standard',outings:2,hours:1,perks:['Discord, playdates + resources','Half off with SNAP, WIC or Medicaid']},
+  {k:'p',name:'Premium',outings:4,hours:2,perks:['Everything in Standard','Half off with SNAP, WIC or Medicaid']},
+  {k:'u',name:'Ultra',outings:8,hours:4,perks:['Everything in Premium','For families who can give more']}
+];
+const $=id=>document.getElementById(id);
+const money=n=>'$'+Math.round(n).toLocaleString();
+const num=(n,d=0)=>n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+const val=id=>{const v=parseFloat($(id).value);return isNaN(v)?0:v};
+
+$('tierInputs').innerHTML=TIERS.map(t=>`<div><b>${t.name}</b>
+  <label>Outings / year <input type="number" min="0" id="o-${t.k}" value="${t.outings}"></label>
+  <label>Volunteer hrs / month <input type="number" min="0" id="h-${t.k}" value="${t.hours}"></label></div>`).join('');
+
+function prices(){
+  const avg=(val('lo')+val('hi'))/2, tix=val('tix'), share=val('share')/100, rnd=Math.max(1,val('round')), disc=val('disc')/100;
+  return TIERS.map(t=>{
+    const outings=val('o-'+t.k), hm=val('h-'+t.k);
+    const value=outings*tix*avg, raw=value*share, price=Math.ceil(raw/rnd-1e-9)*rnd;
+    return {...t,outings,hm,hy:hm*12,value,raw,price,access:t.k==='u'?price:price*(1-disc),tickets:outings*tix};
+  });
+}
+function scenario(P,n,sPct,pPct,payPct){
+  const s=sPct, p=Math.min(pPct,100-sPct), u=Math.max(0,100-s-p);
+  const fam=[n*s/100,n*p/100,n*u/100];
+  const pay=payPct/100, acc=val('acc')/100;
+  const cash=pay*fam.reduce((a,f,i)=>a+f*(i<2?((1-acc)*P[i].price+acc*P[i].access):P[i].price),0);
+  const hours=(1-pay)*fam.reduce((a,f,i)=>a+f*P[i].hy,0);
+  const hv=hours*val('hv');
+  const tickets=fam.reduce((a,f,i)=>a+f*P[i].tickets,0);
+  return {n,fam,paying:n*pay,vol:n*(1-pay),cash,hours,hv,total:cash+hv,tickets,tval:tickets*(val('lo')+val('hi'))/2,mix:[s,p,u]};
+}
+function render(){
+  const P=prices(), avg=(val('lo')+val('hi'))/2;
+  $('avg').textContent=money(avg); $('f-avg').textContent=money(avg); $('f-tix').textContent=val('tix');
+  $('f-share').textContent=val('share')+'%'; $('f-round').textContent=val('round');
+  $('tiers').innerHTML=P.map((t,i)=>`<div class="tier ${t.k}"><div class="num">${i+1}</div>
+    <h3>${t.name}</h3><div class="price">${money(t.price)}<small> / year</small></div>
+    <div class="free"><span style="color:var(--peach)">&#9679;</span> or ${num(t.hy)} volunteer hrs (${num(t.hm)} a month)</div>
+    <ul><li>${num(t.outings)} family outings a year (${num(t.tickets)} tickets, ~${money(t.value)} value)</li>${t.perks.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <div class="math">${num(t.outings)} × ${num(val('tix'))} × ${money(avg)} = ${money(t.value)} → × ${val('share')}% = $${num(t.raw,2)} → ${money(t.price)}${t.k!=='u'?` · access price ${money(t.access)}`:''}</div></div>`).join('');
+
+  const n=+$('s-n').value, sp=+$('s-s').value, pp=+$('s-p').value, dp=+$('s-d').value;
+  $('o-n').textContent=n; $('o-s').textContent=sp+'%'; $('o-p').textContent=pp+'%'; $('o-d').textContent=dp+'%';
+  const sc=[scenario(P,40,50,35,75),scenario(P,70,50,35,75),scenario(P,100,50,35,75),scenario(P,n,sp,pp,dp)];
+  const m=sc[3].mix;
+  $('mixbar').innerHTML=`<div class="mx-s" style="width:${m[0]}%">${m[0]>=12?'Standard '+m[0]+'%':''}</div><div class="mx-p" style="width:${m[1]}%">${m[1]>=12?'Premium '+m[1]+'%':''}</div><div class="mx-u" style="width:${m[2]}%">${m[2]>=10?'Ultra '+m[2]+'%':''}</div>`;
+  $('mixnote').innerHTML=pp>m[1]?`<span class="warn">Standard + Premium is over 100%, so Premium is capped at ${m[1]}%.</span>`:`Ultra fills in the rest (${m[2]}%), so the mix always adds to 100%.`;
+
+  const rows=[
+    ['group','Members'],
+    ['Active member families',s=>num(s.n)],
+    ['Standard / Premium / Ultra families',s=>s.fam.map(f=>num(f,1)).join(' / ')],
+    ['Families paying dues',s=>num(s.paying,1)],
+    ['Families volunteering instead',s=>num(s.vol,1)],
+    ['group','Value to UIF'],
+    ['Cash dues',s=>money(s.cash)],
+    ['Volunteer hours',s=>num(s.hours)],
+    ['Value of volunteer hours',s=>money(s.hv)],
+    ['total','Total value to UIF',s=>money(s.total)],
+    ['group','Tickets'],
+    ['Tickets needed',s=>num(s.tickets)],
+    ['Ticket value given to families',s=>money(s.tval)]
+  ];
+  $('proj').innerHTML=`<thead><tr><th></th><th>Low</th><th>Mid</th><th>High</th><th class="custom">Custom</th></tr></thead><tbody>`+
+    rows.map(r=>{
+      if(r[0]==='group') return `<tr class="group"><td colspan="5">${r[1]}</td></tr>`;
+      const tot=r[0]==='total', lab=tot?r[1]:r[0], f=tot?r[2]:r[1];
+      return `<tr class="${tot?'total':''}"><td>${lab}</td>${sc.map((s,i)=>`<td class="${i===3?'custom':''}">${f(s)}</td>`).join('')}</tr>`;
+    }).join('')+'</tbody>';
+
+  const max=Math.max(...sc.map(s=>s.total),1);
+  $('bars').innerHTML=sc.map((s,i)=>`<div class="bar"><div class="val">${money(s.total)}</div>
+    <div class="stack" style="height:${(s.total/max)*82}%"><div class="vol" style="flex:${s.hv}" title="Volunteer value ${money(s.hv)}"></div><div class="cash" style="flex:${s.cash}" title="Cash dues ${money(s.cash)}"></div></div>
+    <div class="lab">${['Low','Mid','High','Custom'][i]}</div></div>`).join('');
+}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',render));
+render();
+</script>
+</body>
+</html>

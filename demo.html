@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membership Concept Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Caveat:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#23246b; --navy-2:#2f3184; --ink:#1d1e3a; --muted:#5d5f7a;
+  --gold:#ecb94a; --gold-soft:#fbf0d4; --bg:#fbfaf7; --card:#ffffff;
+  --mint:#e6f2ec; --lav:#e9e8f8; --peach:#fbeee3; --line:#e4e3ee;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:16px;line-height:1.55}
+a{color:inherit}
+.demo-banner{background:var(--navy);color:#fff;font-size:12.5px;text-align:center;padding:7px 16px;letter-spacing:.02em}
+.demo-banner b{color:var(--gold)}
+header{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px 20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark{width:42px;height:42px;border-radius:50%;border:3px solid var(--navy);display:grid;place-items:center;background:#fff;flex:none}
+.mark span{width:18px;height:18px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--navy)}
+.brand-text{font-family:"Fraunces",serif;font-weight:600;color:var(--navy);line-height:1.05;font-size:14px}
+.brand-text small{display:block;font-family:"Plus Jakarta Sans";font-weight:500;font-size:9px;letter-spacing:.18em;color:var(--muted);margin-top:3px;text-transform:uppercase}
+.links{display:flex;gap:4px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.links a{font-size:13.5px;text-decoration:none;padding:7px 11px;border-radius:999px;color:var(--ink)}
+.links a.active{background:var(--lav);color:var(--navy);font-weight:600}
+.donate{background:var(--gold);color:var(--ink)!important;font-weight:600;padding:9px 18px!important;box-shadow:0 4px 14px rgba(236,185,74,.35)}
+.menu-btn{display:none;margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px}
+main{max-width:1180px;margin:0 auto;padding:0 20px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--navy)}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+h1,h2,h3{font-family:"Fraunces",serif;color:var(--navy);font-weight:500;margin:0}
+.script{font-family:"Caveat",cursive;font-weight:700;color:var(--navy);line-height:.9}
+.hero{padding:64px 0 28px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.02;margin-top:14px}
+.hero h1 .script{font-size:1.1em}
+.hero h1 u{text-decoration:none;background:linear-gradient(transparent 82%,var(--gold) 82%,var(--gold) 92%,transparent 92%)}
+.hero p{color:var(--muted);font-size:17px;max-width:520px}
+.hero-note{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:0 10px 30px rgba(35,36,107,.06)}
+.hero-note h3{font-size:20px;margin-bottom:6px}
+.hero-note ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px}
+.hero-note li{margin:4px 0}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:28px 0 20px}
+.tier{position:relative;border-radius:26px;padding:30px 26px 26px;border:1px solid var(--line);cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:14px;transition:transform .18s ease,box-shadow .18s ease}
+.tier:hover,.tier:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px rgba(35,36,107,.12);outline:none}
+.tier.standard{background:linear-gradient(160deg,var(--mint),#fff 70%)}
+.tier.premium{background:linear-gradient(160deg,var(--lav),#fff 70%);border-color:#cfcdf0}
+.tier.ultra{background:linear-gradient(160deg,var(--peach),#fff 70%)}
+.badge{position:absolute;top:-12px;right:22px;background:var(--navy);color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.06em;padding:6px 12px;border-radius:999px}
+.icon{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;border:1px solid var(--line)}
+.icon svg{width:22px;height:22px;stroke:var(--navy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tier h2{font-size:30px}
+.tagline{color:var(--muted);font-size:14.5px;margin-top:-6px}
+.price{font-family:"Fraunces",serif;color:var(--navy);font-size:46px;line-height:1}
+.price small{font-family:"Plus Jakarta Sans";font-size:14px;color:var(--muted);font-weight:500}
+.or-hours{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;color:var(--navy);width:max-content}
+.or-hours i{font-style:normal;color:var(--gold);font-size:16px}
+.tier ul{list-style:none;margin:2px 0 0;padding:0;font-size:14.5px}
+.tier li{padding:7px 0 7px 26px;position:relative;border-top:1px dashed var(--line)}
+.tier li:before{content:"";position:absolute;left:4px;top:13px;width:10px;height:6px;border-left:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(-45deg)}
+.learn{margin-top:auto;font-weight:600;color:var(--navy);font-size:14.5px;display:flex;align-items:center;gap:6px}
+.access{margin:10px 0 60px;background:var(--navy);color:#fff;border-radius:26px;padding:28px 30px;display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:center}
+.access h3{color:#fff;font-size:26px}
+.access .script{color:var(--gold);font-size:1.15em}
+.access p{color:#d8d9f2;margin:8px 0 0;font-size:15px}
+.access-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px;text-align:center}
+.pill b{display:block;font-family:"Fraunces",serif;font-weight:500;font-size:24px;color:#fff}
+.pill span{font-size:12.5px;color:#c9cbee}
+.how{padding:0 0 70px}
+.how h2{font-size:clamp(30px,4vw,44px);margin:12px 0 22px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
+.step .n{font-family:"Caveat",cursive;font-size:34px;color:var(--gold);line-height:1}
+.step h3{font-size:20px;margin:6px 0}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+/* detail */
+#detail{display:none}
+body.show-detail #list{display:none}
+body.show-detail #detail{display:block}
+.back{display:inline-flex;align-items:center;gap:6px;margin:30px 0 10px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer;color:var(--navy);font-weight:600}
+.d-hero{border-radius:30px;padding:40px;margin-bottom:28px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.d-hero h1{font-size:clamp(40px,6vw,64px);line-height:1.05}
+.access h3{line-height:1.25}
+.d-hero .lead{color:var(--muted);font-size:17px;max-width:520px}
+.d-price{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px}
+.toggle{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:18px}
+.toggle button{flex:1;border:0;background:transparent;font:inherit;font-size:13.5px;font-weight:600;padding:9px 6px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.toggle button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.big{font-family:"Fraunces",serif;font-size:54px;color:var(--navy);line-height:1}
+.big small{font-family:"Plus Jakarta Sans";font-size:15px;color:var(--muted)}
+.sub{color:var(--muted);font-size:14px;margin:8px 0 16px}
+.slider{margin:6px 0 4px}
+.slider input{width:100%;accent-color:var(--navy)}
+.slider-row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.cta{display:block;width:100%;text-align:center;border:0;background:var(--gold);color:var(--ink);font:inherit;font-weight:700;padding:14px;border-radius:999px;cursor:pointer;margin-top:14px;box-shadow:0 6px 18px rgba(236,185,74,.35)}
+.cta-note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:8px;min-height:18px}
+.d-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:28px}
+.box{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px}
+.box h3{font-size:24px;margin-bottom:12px}
+.box ul{margin:0;padding:0;list-style:none}
+.box li{padding:10px 0 10px 30px;position:relative;border-top:1px dashed var(--line);font-size:15px}
+.box li:first-child{border-top:0}
+.box li b{color:var(--navy)}
+.box li:before{content:"";position:absolute;left:6px;top:16px;width:10px;height:6px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.why p{color:var(--muted);font-size:15px;margin:0 0 12px}
+.value{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.value div{background:var(--bg);border-radius:16px;padding:14px;text-align:center}
+.value b{display:block;font-family:"Fraunces",serif;font-weight:500;font-size:24px;color:var(--navy)}
+.value span{font-size:12.5px;color:var(--muted)}
+.compare{width:100%;border-collapse:collapse;font-size:14.5px}
+.compare th,.compare td{text-align:left;padding:11px 10px;border-top:1px solid var(--line)}
+.compare th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;border-top:0}
+.compare tr.me td{background:var(--gold-soft);font-weight:600}
+.other{display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 70px}
+.other button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;cursor:pointer;color:var(--navy);font-weight:600}
+footer{background:var(--navy);color:#cfd0ee;padding:36px 20px;font-size:13.5px}
+footer .wrap{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff;font-family:"Fraunces",serif;font-weight:500;font-size:18px}
+@media (max-width:960px){
+  .links{display:none}
+  .menu-btn{display:block}
+  .links.open{display:flex;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;padding:10px 16px 16px;border-bottom:1px solid var(--line)}
+  .hero,.access,.d-hero,.d-grid{grid-template-columns:1fr}
+  .tiers,.steps{grid-template-columns:1fr}
+  .d-hero{padding:26px}
+}
+@media (max-width:520px){
+  main,.nav{padding-left:16px;padding-right:16px}
+  .access-grid,.value{grid-template-columns:1fr}
+  .hero{padding-top:36px}
+}
+</style>
+</head>
+<body>
+<div class="demo-banner"><b>Concept demo</b> · Proposed membership page for Urban Indigo Foundation, prepared for a class consulting project. Not a live page; nothing here signs you up or takes payment.</div>
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#" onclick="go('');return false;">
+      <div class="mark" aria-hidden="true"><span></span></div>
+      <div class="brand-text">Urban Indigo<br>Foundation<small>Changing the narrative</small></div>
+    </a>
+    <button class="menu-btn" onclick="document.querySelector('.links').classList.toggle('open')">Menu</button>
+    <div class="links">
+      <a href="#">Home</a><a href="#">About</a><a href="#">Programs</a><a href="#">What's Next</a>
+      <a href="#">Events</a><a href="#">Moments</a>
+      <a href="#" class="active" onclick="go('');return false;">Membership</a>
+      <a href="#">Contact</a><a href="#" class="donate">Donate</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section id="list">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Membership</span>
+      <h1>Find your place in the <span class="script">family.</span></h1>
+      <p>Membership keeps our community growing: playdates, sensory-friendly meetups, parent support, and donated tickets to Atlanta's best venues. Pay with dollars or with your time. Every family is welcome.</p>
+    </div>
+    <div class="hero-note">
+      <h3>Every tier, two ways to join</h3>
+      <ul>
+        <li><b>Pay yearly</b>, or <b>volunteer</b> instead: 1, 2 or 4 hours a month.</li>
+        <li>Every tier comes with family outings, with up to 4 tickets each time.</li>
+        <li>Families on SNAP, WIC, Medicaid or PeachCare pay half for Standard and Premium.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tiers" id="tiers"></div>
+
+  <div class="access">
+    <div>
+      <h3>Money should never be the reason a family <span class="script">misses out.</span></h3>
+      <p>Families on SNAP, WIC, Medicaid or PeachCare pay half for Standard and Premium. Just add a photo of your card or letter when you sign up. And any family can volunteer instead of paying.</p>
+    </div>
+    <div class="access-grid">
+      <div class="pill"><b>$25</b><span>Standard, access price</span></div>
+      <div class="pill"><b>$50</b><span>Premium, access price</span></div>
+      <div class="pill"><b>1 hr</b><span>a month earns Standard</span></div>
+    </div>
+  </div>
+
+  <section class="how">
+    <span class="eyebrow">How it works</span>
+    <h2>Joining takes <span class="script">three steps.</span></h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Pick your tier</h3><p>Choose Standard, Premium or Ultra. You can move up any time.</p></div>
+      <div class="step"><div class="n">2</div><h3>Pay or volunteer</h3><p>Pay yearly, or volunteer at our events and outings instead.</p></div>
+      <div class="step"><div class="n">3</div><h3>Start making moments</h3><p>Join the community, come to meetups, and plan your first family outing.</p></div>
+    </div>
+  </section>
+</section>
+
+<section id="detail" aria-live="polite"></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Urban Indigo Foundation</b><br>Atlanta, Georgia</div>
+    <div>Concept demo for a class consulting project · Prices are proposals, pending review with UIF.</div>
+  </div>
+</footer>
+
+<script>
+const ICONS = {
+  standard:'<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6a5.2 5.2 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg>',
+  premium:'<svg viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 0 0-4V5H3z"/><path d="M14 5v12" stroke-dasharray="2 2"/></svg>',
+  ultra:'<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>'
+};
+const TIERS = [
+  {id:'standard', name:'Standard', tag:'Belong to the community', price:50, access:25, hours:12, month:1, outings:2, tickets:8,
+   short:['2 family outings a year','Family Discord community','Playdates and sensory-friendly meetups'],
+   lead:'Everything a family needs to stop feeling alone: our community, our meetups, and two family outings a year.',
+   perks:[['2 family outings a year','Up to 4 tickets each time to a partner venue like the zoo, a museum, a show or a game.'],['Family Discord community','Connect with parents who understand, any time.'],['Playdates and sensory-friendly meetups','Free to members, all year.'],['Parent resources','IEP prep, 504 guidance and one-on-one navigation.']],
+   why:['Our donated tickets are worth $30 to $200 each, about $115 on average. Two outings for a family of four is 8 tickets, about $920 of experiences.','Members pay $1 for every $20 of tickets they get: 5% of $920 is $46, rounded up to $50.'],
+   value:[['2','family outings'],['~$920','in tickets'],['~$4','per month']]},
+  {id:'premium', name:'Premium', tag:'Make memories together', price:100, access:50, hours:24, month:2, outings:4, tickets:16, badge:'Twice the outings',
+   short:['4 family outings a year','Everything in Standard','Half off with SNAP, WIC or Medicaid'],
+   lead:'Twice the outings of Standard, so your family can get out together every season.',
+   perks:[['4 family outings a year','Up to 4 tickets each time to partner venues across Atlanta.'],['Everything in Standard','Community, meetups and parent resources.']],
+   why:['Four outings for a family of four is 16 tickets, about $1,840 of experiences.','Members pay $1 for every $20 of tickets: 5% of $1,840 is $92, rounded up to $100.'],
+   value:[['4','family outings'],['~$1,840','in tickets'],['~$8','per month']]},
+  {id:'ultra', name:'Ultra', tag:'Go out all year', price:200, access:null, hours:48, month:4, outings:8, tickets:32,
+   short:['8 family outings a year','Everything in Premium','For families who can give more'],
+   lead:'Our biggest membership: an outing for your family most months of the year.',
+   perks:[['8 family outings a year','Up to 4 tickets each time, from zoo days to shows and games.'],['Everything in Premium','Community, meetups and parent resources.']],
+   why:['Eight outings for a family of four is 32 tickets, about $3,680 of experiences.','Members pay $1 for every $20 of tickets: 5% of $3,680 is $184, rounded up to $200.'],
+   value:[['8','family outings'],['~$3,680','in tickets'],['~$17','per month']]}
+];
+const fmt = n => '$' + (Math.round(n*100)/100).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:2});
+
+function renderList(){
+  document.getElementById('tiers').innerHTML = TIERS.map(t => `
+    <button class="tier ${t.id}" onclick="go('${t.id}')" aria-label="See ${t.name} details">
+      ${t.badge?`<span class="badge">${t.badge}</span>`:''}
+      <div class="icon">${ICONS[t.id]}</div>
+      <div><h2>${t.name}</h2><div class="tagline">${t.tag}</div></div>
+      <div class="price">$${t.price}<small> / year</small></div>
+      <div class="or-hours"><i>&#9679;</i> or ${t.hours} volunteer hours (${t.month} a month)</div>
+      <ul>${t.short.map(s=>`<li>${s}</li>`).join('')}</ul>
+      <div class="learn">See what's included &rarr;</div>
+    </button>`).join('');
+}
+
+let mode = 'pay';
+function renderDetail(id){
+  const t = TIERS.find(x=>x.id===id);
+  const others = TIERS.filter(x=>x.id!==id);
+  document.getElementById('detail').innerHTML = `
+    <button class="back" onclick="go('')">&larr; All memberships</button>
+    <div class="d-hero tier ${t.id}" style="cursor:default;transform:none">
+      <div>
+        <span class="eyebrow">${t.name} membership</span>
+        <h1 style="margin-top:12px">${t.tag.split(' ').slice(0,-1).join(' ')} <span class="script">${t.tag.split(' ').slice(-1)}.</span></h1>
+        <p class="lead">${t.lead}</p>
+      </div>
+      <div class="d-price">
+        <div class="toggle" role="group" aria-label="How to join">
+          <button aria-pressed="${mode==='pay'}" onclick="setMode('pay','${id}')">Pay</button>
+          <button aria-pressed="${mode==='vol'}" onclick="setMode('vol','${id}')">Volunteer</button>
+        </div>
+        <div id="calc"></div>
+        <button class="cta" onclick="document.getElementById('note').textContent='Demo only: this would open the sign-up form.'">Join ${t.name}</button>
+        <div class="cta-note" id="note"></div>
+      </div>
+    </div>
+    <div class="d-grid">
+      <div class="box"><h3>What's included</h3><ul>${t.perks.map(p=>`<li><b>${p[0]}.</b> ${p[1]}</li>`).join('')}</ul></div>
+      <div class="box why"><h3>Why ${fmt(t.price)}?</h3>${t.why.map(w=>`<p>${w}</p>`).join('')}
+        <div class="value">${t.value.map(v=>`<div><b>${v[0]}</b><span>${v[1]}</span></div>`).join('')}</div>
+      </div>
+    </div>
+    <div class="box" style="margin-bottom:22px;overflow-x:auto">
+      <h3>Compare memberships</h3>
+      <table class="compare">
+        <tr><th>Tier</th><th>Yearly</th><th>Access price</th><th>Or volunteer</th><th>Family outings a year</th></tr>
+        ${TIERS.map(x=>`<tr class="${x.id===id?'me':''}"><td>${x.name}</td><td>${fmt(x.price)}</td><td>${x.access?fmt(x.access):'None'}</td><td>${x.hours} hours (${x.month} a month)</td><td>${x.outings} (${x.tickets} tickets)</td></tr>`).join('')}
+      </table>
+    </div>
+    <div class="other">${others.map(o=>`<button onclick="go('${o.id}')">See ${o.name} &rarr;</button>`).join('')}</div>`;
+  renderCalc(t);
+}
+function setMode(m,id){ mode=m; renderDetail(id); }
+function renderCalc(t){
+  const el = document.getElementById('calc');
+  if(mode==='pay'){
+    el.innerHTML = `<div class="big">${fmt(t.price)}<small> / year</small></div>
+      <div class="sub">${t.access?`Access price ${fmt(t.access)} for families on SNAP, WIC, Medicaid or PeachCare.`:'Ultra has no access price.'}</div>`;
+  } else if(mode==='vol'){
+    el.innerHTML = `<div class="big">${t.hours}<small> hours / year</small></div>
+      <div class="sub">That is ${t.month} hour${t.month>1?'s':''} a month, helping at events, playdates or ticket handoffs.</div>`;
+  }
+}
+function go(id){ location.hash = id ? id : ''; if(!id) route(); }
+function route(){
+  const id = location.hash.replace('#','');
+  if(TIERS.some(t=>t.id===id)){ mode='pay'; document.body.classList.add('show-detail'); renderDetail(id); }
+  else document.body.classList.remove('show-detail');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+window.addEventListener('hashchange', route);
+renderList(); route();
+</script>
+</body>
+</html>
