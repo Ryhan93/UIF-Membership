@@ -88,7 +88,7 @@ tr.total td{font-weight:700}
   <h2><span class="n">3</span>Try a scenario</h2>
   <p class="hint">Drag to test a mix of members. The Low, Mid and High cases below stay fixed for comparison.</p>
   <div class="slider"><div class="top"><span>Active member families</span><output id="out-n">70</output></div><input type="range" id="s-n" min="0" max="200" value="70"></div>
-  <div class="slider"><div class="top"><span>Members who pick Premium or Ultra (the rest pick Standard)</span><output id="out-s">50%</output></div><input type="range" id="s-s" min="0" max="100" value="50"></div>
+  <div class="slider"><div class="top"><span>Members who pick Premium or Ultra (the rest pick Standard)</span><output id="out-s">30%</output></div><input type="range" id="s-s" min="0" max="100" value="30"></div>
   <div class="slider"><div class="top"><span>Of those, share who pick Ultra</span><output id="out-p">30%</output></div><input type="range" id="s-p" min="0" max="100" value="30"></div>
   <div class="mix" id="mix"></div>
   <div class="slider" style="margin-top:18px"><div class="top"><span>Members who pay dues (the rest volunteer)</span><output id="out-d">75%</output></div><input type="range" id="s-d" min="0" max="100" value="75"></div>
@@ -104,7 +104,7 @@ tr.total td{font-weight:700}
     <div class="card"><div class="v" id="c-tix"></div><div class="l">tickets needed</div></div>
   </div>
   <table id="proj"></table>
-  <p class="formula">Low, Mid and High use 40, 70 and 100 families, with 50% Standard, 35% Premium, 15% Ultra and 75% paying dues.</p>
+  <p class="formula">Low, Mid and High use 40, 70 and 100 families, with 70% Standard, 21% Premium, 9% Ultra and 75% paying dues.</p>
 </section>
 </div>
 <script>
@@ -132,7 +132,7 @@ function render(){
   const s0=P[0]; $('example').textContent=`Example: Standard = ${num(s0.outings)} × ${num(val('tix'))} × ${money(avg)} × ${val('share')}% = $${num(s0.raw,2)}, rounded up to ${money(s0.price)}.`;
   const n=+$('s-n').value, up=+$('s-s').value, ul=+$('s-p').value, dp=+$('s-d').value;
   $('out-n').textContent=n; $('out-s').textContent=up+'%'; $('out-p').textContent=ul+'%'; $('out-d').textContent=dp+'%';
-  const sc=[scenario(P,40,50,30,75),scenario(P,70,50,30,75),scenario(P,100,50,30,75),scenario(P,n,up,ul,dp)], me=sc[3], m=me.mix;
+  const sc=[scenario(P,40,30,30,75),scenario(P,70,30,30,75),scenario(P,100,30,30,75),scenario(P,n,up,ul,dp)], me=sc[3], m=me.mix;
   const lab=['Standard','Premium','Ultra'];
   $('mix').innerHTML=m.map((x,i)=>`<div class="m${i+1}" style="width:${x}%">${x>=12?lab[i]+' '+Math.round(x)+'%':''}</div>`).join('');
   $('c-cash').textContent=money(me.cash); $('c-hv').textContent=money(me.hv); $('c-hrs').textContent=`volunteer value (${num(me.hours)} hrs)`;
