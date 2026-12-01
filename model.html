@@ -131,12 +131,12 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px}
 
   <div class="panel">
     <h3>Custom scenario</h3>
-    <div class="slider"><div class="top"><span>Active member families</span><output id="o-n">70</output></div><input type="range" id="s-n" min="0" max="200" value="70"></div>
-    <div class="slider"><div class="top"><span>Standard share of members</span><output id="o-s">50%</output></div><input type="range" id="s-s" min="0" max="100" value="50"></div>
-    <div class="slider"><div class="top"><span>Premium share of members</span><output id="o-p">35%</output></div><input type="range" id="s-p" min="0" max="100" value="35"></div>
+    <div class="slider"><div class="top"><span>Active member families</span><output id="out-n">70</output></div><input type="range" id="s-n" min="0" max="200" value="70"></div>
+    <div class="slider"><div class="top"><span>Members who upgrade to Premium or Ultra</span><output id="out-s">50%</output></div><input type="range" id="s-s" min="0" max="100" value="50"></div>
+    <div class="slider"><div class="top"><span>Of those upgraders, share choosing Ultra</span><output id="out-p">30%</output></div><input type="range" id="s-p" min="0" max="100" value="30"></div>
     <div class="mixbar" id="mixbar"></div>
-    <div class="note" id="mixnote">Ultra fills in the rest, so the mix always adds to 100%.</div>
-    <div class="slider"><div class="top"><span>Share of members paying dues</span><output id="o-d">75%</output></div><input type="range" id="s-d" min="0" max="100" value="75"></div>
+    <div class="note" id="mixnote"></div>
+    <div class="slider"><div class="top"><span>Share of members paying dues</span><output id="out-d">75%</output></div><input type="range" id="s-d" min="0" max="100" value="75"></div>
     <div class="note">The rest volunteer instead of paying.</div>
   </div>
 </section>
@@ -178,8 +178,8 @@ function prices(){
     return {...t,outings,hm,hy:hm*12,value,raw,price,access:t.k==='u'?price:price*(1-disc),tickets:outings*tix};
   });
 }
-function scenario(P,n,sPct,pPct,payPct){
-  const s=sPct, p=Math.min(pPct,100-sPct), u=Math.max(0,100-s-p);
+function scenario(P,n,upPct,ultraPct,payPct){
+  const s=100-upPct, u=upPct*ultraPct/100, p=upPct-u;
   const fam=[n*s/100,n*p/100,n*u/100];
   const pay=payPct/100, acc=val('acc')/100;
   const cash=pay*fam.reduce((a,f,i)=>a+f*(i<2?((1-acc)*P[i].price+acc*P[i].access):P[i].price),0);
@@ -198,12 +198,13 @@ function render(){
     <ul><li>${num(t.outings)} family outings a year (${num(t.tickets)} tickets, ~${money(t.value)} value)</li>${t.perks.map(x=>`<li>${x}</li>`).join('')}</ul>
     <div class="math">${num(t.outings)} × ${num(val('tix'))} × ${money(avg)} = ${money(t.value)} → × ${val('share')}% = $${num(t.raw,2)} → ${money(t.price)}${t.k!=='u'?` · access price ${money(t.access)}`:''}</div></div>`).join('');
 
-  const n=+$('s-n').value, sp=+$('s-s').value, pp=+$('s-p').value, dp=+$('s-d').value;
-  $('o-n').textContent=n; $('o-s').textContent=sp+'%'; $('o-p').textContent=pp+'%'; $('o-d').textContent=dp+'%';
-  const sc=[scenario(P,40,50,35,75),scenario(P,70,50,35,75),scenario(P,100,50,35,75),scenario(P,n,sp,pp,dp)];
+  const n=+$('s-n').value, up=+$('s-s').value, ul=+$('s-p').value, dp=+$('s-d').value;
+  $("out-n").textContent=n; $("out-s").textContent=up+'%'; $("out-p").textContent=ul+'%'; $("out-d").textContent=dp+'%';
+  const sc=[scenario(P,40,50,30,75),scenario(P,70,50,30,75),scenario(P,100,50,30,75),scenario(P,n,up,ul,dp)];
   const m=sc[3].mix;
-  $('mixbar').innerHTML=`<div class="mx-s" style="width:${m[0]}%">${m[0]>=12?'Standard '+m[0]+'%':''}</div><div class="mx-p" style="width:${m[1]}%">${m[1]>=12?'Premium '+m[1]+'%':''}</div><div class="mx-u" style="width:${m[2]}%">${m[2]>=10?'Ultra '+m[2]+'%':''}</div>`;
-  $('mixnote').innerHTML=pp>m[1]?`<span class="warn">Standard + Premium is over 100%, so Premium is capped at ${m[1]}%.</span>`:`Ultra fills in the rest (${m[2]}%), so the mix always adds to 100%.`;
+  $('mixbar').innerHTML=`<div class="mx-s" style="width:${m[0]}%">${m[0]>=12?'Standard '+Math.round(m[0])+'%':''}</div><div class="mx-p" style="width:${m[1]}%">${m[1]>=12?'Premium '+Math.round(m[1])+'%':''}</div><div class="mx-u" style="width:${m[2]}%">${m[2]>=10?'Ultra '+Math.round(m[2])+'%':''}</div>`;
+  const r1=x=>Math.round(x*10)/10;
+  $('mixnote').textContent=`Mix of members: Standard ${r1(m[0])}%, Premium ${r1(m[1])}%, Ultra ${r1(m[2])}%. It always adds to 100%.`;
 
   const rows=[
     ['group','Members'],
